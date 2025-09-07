@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla Acta Concejo Tocancipá</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.4.1/html-docx.js"></script>
+    <style>
+        @page {
+            margin: 2.5cm 2cm 2cm 2cm;
+            size: A4;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12pt;
+            line-height: 1.4;
+            color: #000;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #2E7D32;
+            padding-bottom: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: auto;
+            margin-right: 20px;
+        }
+        
+        .header-text h1 {
+            color: #2E7D32;
+            font-size: 18pt;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        .header-text h2 {
+            color: #1976D2;
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .header-info {
+            font-size: 10pt;
+            color: #666;
+            margin-top: 10px;
+            line-height: 1.2;
+        }
+        
+        .document-title {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            color: #2E7D32;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+        
+        .separator {
+            border-top: 2px solid #2E7D32;
+            margin: 15px 0;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: #1976D2;
+            font-size: 13pt;
+            margin: 20px 0 10px 0;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        .data-table td {
+            padding: 8px;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+        
+        .data-table .label {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            width: 30%;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        .attendance-table th {
+            background-color: #2E7D32;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .attendance-table td {
+            padding: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        
+        .form-field {
+            border: none;
+            border-bottom: 1px solid #000;
+            background: transparent;
+            font-family: Arial, sans-serif;
+            font-size: 12pt;
+            padding: 2px 5px;
+            min-width: 200px;
+        }
+        
+        .punto-orden {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #2E7D32;
+            position: relative;
+        }
+        
+        .votacion-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 10px 0;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .votacion-item {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 5px;
+        }
+        
+        .compromiso-item {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 3px;
+        }
+        
+        .desarrollo-item {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-left: 4px solid #1976D2;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 10pt;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+        }
+        
+        .signature-section {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .signature-box {
+            width: 45%;
+            text-align: center;
+            border-top: 1px solid #000;
+            padding-top: 5px;
+            margin-top: 50px;
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+        }
+        
+        .control-buttons {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+            background: white;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            max-width: 200px;
+        }
+        
+        .btn {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin: 2px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            width: 100%;
+            display: block;
+        }
+        
+        .btn:hover {
+            background: #1B5E20;
+        }
+        
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 10px;
+            width: auto;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        .btn-danger {
+            background: #D32F2F;
+        }
+        
+        .btn-danger:hover {
+            background: #B71C1C;
+        }
+        
+        .auto-number {
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border: none;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        .concejal-manager {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .textarea-field {
+            border: 1px solid #ccc;
+            background: white;
+            font-family: Arial, sans-serif;
+            font-size: 12pt;
+            padding: 8px;
+            width: 100%;
+            min-height: 60px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="control-buttons no-print">
+        <button class="btn" onclick="inicializarActa()">Inicializar Acta</button>
+        <button class="btn" onclick="abrirGestorConcejales()">Gestionar Concejales</button>
+        <button class="btn" onclick="agregarPunto()">+ Punto Orden</button>
+        <button class="btn" onclick="calcularQuorum()">Calcular Quorum</button>
+        <button class="btn" onclick="exportarPDF()">Exportar PDF</button>
+        <button class="btn" onclick="exportarWord()">Exportar Word</button>
+        <button class="btn" onclick="window.print()">Imprimir</button>
+        <button class="btn" onclick="guardarDatos()">Guardar</button>
+        <button class="btn" onclick="cargarDatos()">Cargar</button>
+    </div>
+
+    <!-- Modal para gestionar concejales -->
+    <div id="modalConcejales" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h3>Gestionar Concejales</h3>
+            <div id="listaConcejalesModal">
+                <!-- Se llenará dinámicamente -->
+            </div>
+            <div style="margin-top: 15px;">
+                <input type="text" id="nuevoConcejal" placeholder="Nombre del nuevo concejal" style="width: 70%;">
+                <button class="btn btn-small" onclick="agregarConcejal()">Agregar</button>
+            </div>
+            <div style="margin-top: 15px; text-align: right;">
+                <button class="btn" onclick="guardarConcejales()">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="logo-container">
+		<img src="https://i.imgur.com/0ueSEO3.jpeg" class="logo" alt="Logo" width="200" height="200">
+		<div class="header-text">
+                	<h1>Concejo Municipal de Tocancipá</h1>
+                	<h2>Cundinamarca</h2>
+            	</div>
+        </div>
+        <div class="header-info">
+            <strong>Dirección:</strong> Calle 11 N° 6-12 piso 3<br>
+            <strong>Teléfono:</strong> +57 (1) 8574002<br>
+            <strong>Email:</strong> contactenos@concejotocancipa-cundinamarca.gov.co
+        </div>
+    </div>
+
+    <div class="document-title">
+        ACTA N° <span class="auto-number" id="numeroActa">001</span> DE <span id="anioActa">2025</span><br>
+        SESIÓN <span id="tipoSesion">ORDINARIA</span> DEL <span id="fechaSesion">___________</span>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="section-title">I. DATOS GENERALES</div>
+    <table class="data-table">
+        <tr>
+            <td class="label">Fecha:</td>
+            <td><input type="date" class="form-field" id="fecha" onchange="actualizarFecha()"></td>
+        </tr>
+        <tr>
+            <td class="label">Hora de Inicio:</td>
+            <td><input type="time" class="form-field" id="horaInicio"></td>
+        </tr>
+        <tr>
+            <td class="label">Hora de Finalización:</td>
+            <td><input type="time" class="form-field" id="horaFin" onchange="sincronizarHoraCierre()"></td>
+        </tr>
+        <tr>
+            <td class="label">Lugar:</td>
+            <td><input type="text" class="form-field" id="lugar" value="Recinto del Concejo Municipal - Calle 11 N° 6-12 piso 3"></td>
+        </tr>
+        <tr>
+            <td class="label">Tipo de Sesión:</td>
+            <td>
+                <select class="form-field" id="tipoSesionSelect" onchange="actualizarTipoSesion()">
+                    <option value="ORDINARIA">ORDINARIA</option>
+                    <option value="EXTRAORDINARIA">EXTRAORDINARIA</option>
+                    <option value="ESPECIAL">ESPECIAL</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label">Presidente de Sesión:</td>
+            <td><input type="text" class="form-field" id="presidente" placeholder="Nombre del presidente"></td>
+        </tr>
+        <tr>
+            <td class="label">Secretario(a):</td>
+            <td><input type="text" class="form-field" id="secretario" placeholder="Nombre del secretario(a)"></td>
+        </tr>
+    </table>
+
+    <div class="section-title">
+        II. ASISTENCIA Y QUORUM
+        <button class="btn btn-small no-print" onclick="abrirGestorConcejales()">Gestionar Concejales</button>
+    </div>
+    <table class="attendance-table" id="tablaAsistencia">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Concejal</th>
+                <th>Presente</th>
+                <th>Ausente</th>
+                <th>Justificada</th>
+                <th>Observaciones</th>
+            </tr>
+        </thead>
+        <tbody id="listaConcejaales">
+        </tbody>
+    </table>
+    
+    <div style="margin: 15px 0; padding: 15px; background-color: #e8f5e8; border-radius: 5px;">
+        <strong>Concejales Presentes:</strong> <span id="totalPresentes">0</span><br>
+        <strong>Concejales Ausentes:</strong> <span id="totalAusentes">0</span><br>
+        <strong>Ausencias Justificadas:</strong> <span id="totalJustificadas">0</span><br>
+        <strong>Total Concejales:</strong> <span id="totalConcejales">0</span><br>
+        <strong>Quorum Requerido:</strong> <span id="quorumRequerido">0</span><br>
+        <strong>Quorum:</strong> <span id="estadoQuorum" style="font-weight: bold;">CALCULANDO...</span>
+    </div>
+
+    <div class="section-title">
+        III. ORDEN DEL DÍA
+        <button class="btn btn-small no-print" onclick="agregarPunto()">+ Agregar Punto</button>
+    </div>
+    <div id="ordenDia">
+        <div class="punto-orden">
+            <strong><span class="auto-number">1.</span></strong> Verificación de quorum
+        </div>
+        <div class="punto-orden">
+            <strong><span class="auto-number">2.</span></strong> Lectura y aprobación del acta anterior
+        </div>
+        <div class="punto-orden">
+            <strong><span class="auto-number">3.</span></strong> 
+            <input type="text" class="form-field" placeholder="Ingrese punto del orden del día" style="width: 80%;">
+            <button class="btn btn-small btn-danger no-print" onclick="eliminarPunto(this)">×</button>
+        </div>
+    </div>
+
+    <div class="section-title">
+        IV. DESARROLLO DE LA SESIÓN
+        <button class="btn btn-small no-print" onclick="agregarDesarrollo()">+ Agregar Desarrollo</button>
+    </div>
+    <div id="desarrolloSesion">
+        <div class="desarrollo-item">
+            <strong>PUNTO <span class="auto-number">1</span>: VERIFICACIÓN DE QUORUM</strong><br>
+            <textarea class="textarea-field" placeholder="Descripción del desarrollo de este punto">Se verificó la asistencia de los señores concejales, encontrándose un quorum válido para sesionar con la presencia de X concejales.</textarea>
+        </div>
+    </div>
+
+    <div class="section-title">
+        V. VOTACIONES REALIZADAS
+        <button class="btn btn-small no-print" onclick="agregarVotacion()">+ Agregar Votación</button>
+    </div>
+    <div id="votaciones">
+        <p class="no-print" style="color: #666; font-style: italic;">No se han registrado votaciones. Use el botón "+" para agregar.</p>
+    </div>
+
+    <div class="section-title">
+        VI. COMPROMISOS ADQUIRIDOS
+        <button class="btn btn-small no-print" onclick="agregarCompromiso()">+ Agregar Compromiso</button>
+    </div>
+    <div id="compromisos">
+        <p class="no-print" style="color: #666; font-style: italic;">No se han registrado compromisos. Use el botón "+" para agregar.</p>
+    </div>
+
+    <div class="section-title">VII. PROPOSICIONES Y VARIOS</div>
+    <div id="proposiciones">
+        <div class="desarrollo-item">
+            <textarea class="textarea-field" placeholder="Ingrese proposiciones, observaciones adicionales o temas varios tratados en la sesión..."></textarea>
+        </div>
+    </div>
+
+    <div class="section-title">VIII. CIERRE DE LA SESIÓN</div>
+    <p>La sesión se levanta siendo las <input type="time" class="form-field" id="horaCierre"> del día <span id="fechaCierre"></span>, en el Municipio de Tocancipá, Cundinamarca.</p>
+    <div class="desarrollo-item">
+        <strong>Observaciones finales:</strong><br>
+        <textarea class="textarea-field" placeholder="Observaciones adicionales sobre el cierre de la sesión..."></textarea>
+    </div>
+
+    <div class="signature-section">
+        <div class="signature-box">
+            <strong>PRESIDENTE DEL CONCEJO</strong><br>
+            <span id="nombrePresidente"></span>
+            <br><br>
+            <strong>C.C. No.</strong> <input type="text" class="form-field" id="cedulaPresidente" style="width: 150px;">
+        </div>
+        <div class="signature-box">
+            <strong>SECRETARIO(A) DEL CONCEJO</strong><br>
+            <span id="nombreSecretario"></span>
+            <br><br>
+            <strong>C.C. No.</strong> <input type="text" class="form-field" id="cedulaSecretario" style="width: 150px;">
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>CONCEJO MUNICIPAL DE TOCANCIPÁ</strong><br>
+        "Tradición y Progreso"<br>
+        Calle 11 N° 6-12 piso 3 - Tel: +57 (1) 8574002<br>
+        contactenos@concejotocancipa-cundinamarca.gov.co
+    </div>
+
+    <script>
+        // Variables globales
+        let contadorPuntos = 3;
+        let contadorCompromisos = 0;
+        let contadorVotaciones = 0;
+        let contadorDesarrollo = 1;
+        let numeroActaActual = 1;
+        
+        // Lista de concejales predeterminados
+        let concejales = [
+            "María Isabel Rodríguez González",
+            "Carlos Eduardo Martínez Pérez", 
+            "Ana Lucía Vargas Castro",
+            "José Miguel Herrera Sánchez",
+            "Claudia Patricia Torres López",
+            "Roberto Antonio Gómez Rivera",
+            "Sandra Milena Díaz Morales",
+            "Andrés Felipe Ruiz Jiménez",
+            "Luz Marina Ospina Cardona",
+            "Edgar Hernando Silva Ramos",
+            "Yenny Paola Contreras Vega"
+        ];
+
+        // Inicializar la aplicación
+        function inicializarActa() {
+            cargarConcejales();
+            actualizarNumeroActa();
+            const fechaHoy = new Date().toISOString().split('T')[0];
+            document.getElementById('fecha').value = fechaHoy;
+            actualizarFecha();
+            cargarDatosGuardados();
+        }
+
+        // Gestión de concejales
+        function abrirGestorConcejales() {
+            const modal = document.getElementById('modalConcejales');
+            const lista = document.getElementById('listaConcejalesModal');
+            
+            lista.innerHTML = '';
+            concejales.forEach((concejal, index) => {
+                const item = document.createElement('div');
+                item.style.cssText = 'margin: 5px 0; padding: 8px; background: white; border-radius: 3px; display: flex; align-items: center;';
+                item.innerHTML = `
+                    <input type="text" value="${concejal}" style="flex: 1; margin-right: 10px; padding: 4px;">
+                    <button class="btn btn-small btn-danger" onclick="eliminarConcejalModal(${index})">Eliminar</button>
+                `;
+                lista.appendChild(item);
+            });
+            
+            modal.style.display = 'block';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalConcejales').style.display = 'none';
+        }
+
+        function agregarConcejal() {
+            const input = document.getElementById('nuevoConcejal');
+            if (input.value.trim()) {
+                concejales.push(input.value.trim());
+                input.value = '';
+                abrirGestorConcejales(); // Refrescar la lista
+            }
+        }
+
+        function eliminarConcejalModal(index) {
+            concejales.splice(index, 1);
+            abrirGestorConcejales(); // Refrescar la lista
+        }
+
+        function guardarConcejales() {
+            const inputs = document.querySelectorAll('#listaConcejalesModal input[type="text"]');
+            concejales = Array.from(inputs).map(input => input.value.trim()).filter(value => value);
+            cargarConcejales();
+            cerrarModal();
+        }
+
+        // Cargar lista de concejales
+        function cargarConcejales() {
+            const tbody = document.getElementById('listaConcejaales');
+            tbody.innerHTML = '';
+            
+            concejales.forEach((concejal, index) => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td style="text-align: left;">${concejal}</td>
+                    <td><input type="checkbox" onchange="calcularQuorum(); manejarAsistencia(${index}, 'presente')" data-concejal="${index}" data-tipo="presente"></td>
+                    <td><input type="checkbox" onchange="calcularQuorum(); manejarAsistencia(${index}, 'ausente')" data-concejal="${index}" data-tipo="ausente"></td>
+                    <td><input type="checkbox" onchange="calcularQuorum(); manejarAsistencia(${index}, 'justificada')" data-concejal="${index}" data-tipo="justificada"></td>
+                    <td><input type="text" class="form-field" style="width: 100%;"></td>
+                `;
+                tbody.appendChild(fila);
+            });
+            
+            document.getElementById('totalConcejales').textContent = concejales.length;
+            document.getElementById('quorumRequerido').textContent = Math.ceil(concejales.length / 2);
+            calcularQuorum();
+        }
+
+        // Manejar asistencia exclusiva
+        function manejarAsistencia(index, tipo) {
+            const checkboxes = document.querySelectorAll(`input[data-concejal="${index}"]`);
+            checkboxes.forEach(cb => {
+                if (cb.dataset.tipo !== tipo) {
+                    cb.checked = false;
+                }
+            });
+        }
+
+        // Calcular quorum mejorado
+        function calcularQuorum() {
+            let presentes = 0;
+            let ausentes = 0;
+            let justificadas = 0;
+            
+            concejales.forEach((_, index) => {
+                const presente = document.querySelector(`input[data-concejal="${index}"][data-tipo="presente"]`);
+                const ausente = document.querySelector(`input[data-concejal="${index}"][data-tipo="ausente"]`);
+                const justificada = document.querySelector(`input[data-concejal="${index}"][data-tipo="justificada"]`);
+                
+                if (presente && presente.checked) presentes++;
+                if (ausente && ausente.checked) ausentes++;
+                if (justificada && justificada.checked) justificadas++;
+            });
+            
+            document.getElementById('totalPresentes').textContent = presentes;
+            document.getElementById('totalAusentes').textContent = ausentes;
+            document.getElementById('totalJustificadas').textContent = justificadas;
+            
+            const quorumMinimo = Math.ceil(concejales.length / 2);
+            const esValido = presentes >= quorumMinimo;
+            
+            document.getElementById('estadoQuorum').textContent = esValido ? 'VÁLIDO' : 'INVÁLIDO';
+            document.getElementById('estadoQuorum').style.color = esValido ? '#2E7D32' : '#D32F2F';
+        }
+
+        // Funciones mejoradas para agregar elementos
+        function agregarPunto() {
+            contadorPuntos++;
+            const ordenDia = document.getElementById('ordenDia');
+            const nuevoPunto = document.createElement('div');
+            nuevoPunto.className = 'punto-orden';
+            nuevoPunto.innerHTML = `
+                <strong><span class="auto-number">${contadorPuntos}.</span></strong> 
+                <input type="text" class="form-field" placeholder="Ingrese punto del orden del día" style="width: 80%;">
+                <button class="btn btn-small btn-danger no-print" onclick="eliminarPunto(this)">×</button>
+            `;
+            ordenDia.appendChild(nuevoPunto);
+        }
+
+        function agregarDesarrollo() {
+            contadorDesarrollo++;
+            const desarrollo = document.getElementById('desarrolloSesion');
+            const nuevoDesarrollo = document.createElement('div');
+            nuevoDesarrollo.className = 'desarrollo-item';
+            nuevoDesarrollo.innerHTML = `
+                <strong>PUNTO <span class="auto-number">${contadorDesarrollo}</span>: <input type="text" class="form-field" placeholder="Título del punto" style="width: 60%;"></strong>
+                <button class="btn btn-small btn-danger no-print" onclick="eliminarElemento(this)" style="float: right;">×</button>
+                <br><br>
+                <textarea class="textarea-field" placeholder="Descripción detallada del desarrollo de este punto..."></textarea>
+            `;
+            desarrollo.appendChild(nuevoDesarrollo);
+        }
+
+        function agregarVotacion() {
+            contadorVotaciones++;
+            const votaciones = document.getElementById('votaciones');
+            
+            // Remover mensaje inicial si existe
+            const mensaje = votaciones.querySelector('p');
+            if (mensaje) mensaje.remove();
+            
+            const nuevaVotacion = document.createElement('div');
+            nuevaVotacion.className = 'votacion-item';
+            nuevaVotacion.innerHTML = `
+                <strong>VOTACIÓN ${contadorVotaciones}: <input type="text" class="form-field" placeholder="Tema de votación" style="width: 60%;"></strong>
+                <button class="btn btn-small btn-danger no-print" onclick="eliminarElemento(this)" style="float: right;">×</button>
+                <br><br>
+                <div class="votacion-container">
+                    <div><strong>A favor:</strong> <input type="number" class="form-field" style="width: 60px;" min="0" max="${concejales.length}" value="0"></div>
+                    <div><strong>En contra:</strong> <input type="number" class="form-field" style="width: 60px;" min="0" max="${concejales.length}" value="0"></div>
+                    <div><strong>Abstenciones:</strong> <input type="number" class="form-field" style="width: 60px;" min="0" max="${concejales.length}" value="0"></div>
+                </div>
+                <strong>Resultado:</strong> <input type="text" class="form-field" placeholder="APROBADO/NEGADO/ARCHIVADO" style="width: 200px;">
+                <br><br>
+                <strong>Observaciones:</strong><br>
+                <textarea class="textarea-field" placeholder="Observaciones adicionales sobre la votación..."></textarea>
+            `;
+            votaciones.appendChild(nuevaVotacion);
+        }
+
+        function agregarCompromiso() {
+            contadorCompromisos++;
+            const compromisos = document.getElementById('compromisos');
+            
+            // Remover mensaje inicial si existe
+            const mensaje = compromisos.querySelector('p');
+            if (mensaje) mensaje.remove();
+            
+            const nuevoCompromiso = document.createElement('div');
+            nuevoCompromiso.className = 'compromiso-item';
+            nuevoCompromiso.innerHTML = `
+                <strong>COMPROMISO ${contadorCompromisos}:</strong>
+                <button class="btn btn-small btn-danger no-print" onclick="eliminarElemento(this)" style="float: right;">×</button>
+                <br><br>
+                <strong>Descripción:</strong><br>
+                <textarea class="textarea-field" placeholder="Descripción detallada del compromiso..."></textarea>
+                <br><br>
+                <table style="width: 100%;">
+                    <tr>
+                        <td style="width: 50%;"><strong>Responsable:</strong> <input type="text" class="form-field" placeholder="Nombre del responsable" style="width: 90%;"></td>
+                        <td style="width: 50%;"><strong>Fecha límite:</strong> <input type="date" class="form-field" style="width: 90%;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dependencia:</strong> <input type="text" class="form-field" placeholder="Dependencia responsable" style="width: 90%;"></td>
+                        <td><strong>Estado:</strong> 
+                            <select class="form-field" style="width: 90%;">
+                                <option value="PENDIENTE">PENDIENTE</option>
+                                <option value="EN PROCESO">EN PROCESO</option>
+                                <option value="COMPLETADO">COMPLETADO</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+            `;
+            compromisos.appendChild(nuevoCompromiso);
+        }
+
+        // Función universal para eliminar elementos
+        function eliminarElemento(button) {
+            button.closest('.desarrollo-item, .votacion-item, .compromiso-item').remove();
+            renumerarElementos();
+        }
+
+        function eliminarPunto(button) {
+            button.parentElement.remove();
+            renumerarPuntos();
+        }
+
+        // Renumerar elementos
+        function renumerarPuntos() {
+            const puntos = document.querySelectorAll('#ordenDia .punto-orden .auto-number');
+            puntos.forEach((punto, index) => {
+                punto.textContent = `${index + 1}.`;
+            });
+            contadorPuntos = puntos.length;
+        }
+
+        function renumerarElementos() {
+            // Renumerar desarrollos
+            const desarrollos = document.querySelectorAll('#desarrolloSesion .desarrollo-item .auto-number');
+            desarrollos.forEach((desarrollo, index) => {
+                desarrollo.textContent = index + 1;
+            });
+            
+            // Renumerar votaciones
+            const votaciones = document.querySelectorAll('#votaciones .votacion-item');
+            votaciones.forEach((votacion, index) => {
+                const titulo = votacion.querySelector('strong');
+                if (titulo) {
+                    titulo.innerHTML = titulo.innerHTML.replace(/VOTACIÓN \d+:/, `VOTACIÓN ${index + 1}:`);
+                }
+            });
+            
+            // Renumerar compromisos
+            const compromisos = document.querySelectorAll('#compromisos .compromiso-item');
+            compromisos.forEach((compromiso, index) => {
+                const titulo = compromiso.querySelector('strong');
+                if (titulo) {
+                    titulo.innerHTML = titulo.innerHTML.replace(/COMPROMISO \d+:/, `COMPROMISO ${index + 1}:`);
+                }
+            });
+        }
+
+        // Funciones de fecha y hora
+        function actualizarNumeroActa() {
+            document.getElementById('numeroActa').textContent = String(numeroActaActual).padStart(3, '0');
+        }
+
+        function actualizarFecha() {
+            const fecha = document.getElementById('fecha').value;
+            if (fecha) {
+                const fechaObj = new Date(fecha + 'T00:00:00');
+                const opciones = { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    weekday: 'long'
+                };
+                const fechaFormateada = fechaObj.toLocaleDateString('es-CO', opciones);
+                document.getElementById('fechaSesion').textContent = fechaFormateada.toUpperCase();
+                document.getElementById('fechaCierre').textContent = fechaFormateada;
+                document.getElementById('anioActa').textContent = fechaObj.getFullYear();
+            }
+        }
+
+        function actualizarTipoSesion() {
+            const tipo = document.getElementById('tipoSesionSelect').value;
+            document.getElementById('tipoSesion').textContent = tipo;
+        }
+
+        function sincronizarHoraCierre() {
+            const horaFin = document.getElementById('horaFin').value;
+            document.getElementById('horaCierre').value = horaFin;
+        }
+
+        // Sincronizar nombres en firmas
+        function sincronizarNombres() {
+            const presidente = document.getElementById('presidente').value;
+            const secretario = document.getElementById('secretario').value;
+            
+            document.getElementById('nombrePresidente').textContent = presidente || 'Nombre del Presidente';
+            document.getElementById('nombreSecretario').textContent = secretario || 'Nombre del Secretario(a)';
+        }
+
+        // Event listeners para sincronización
+        document.getElementById('presidente').addEventListener('input', sincronizarNombres);
+        document.getElementById('secretario').addEventListener('input', sincronizarNombres);
+
+        // Funciones de exportación
+        function exportarPDF() {
+            const elemento = document.body;
+            const opciones = {
+                margin: [20, 15, 20, 15],
+                filename: `Acta_${document.getElementById('numeroActa').textContent}_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            
+            // Ocultar botones temporalmente
+            const botones = document.querySelectorAll('.no-print');
+            botones.forEach(btn => btn.style.display = 'none');
+            
+            html2pdf().set(opciones).from(elemento).save().then(() => {
+                // Restaurar botones
+                botones.forEach(btn => btn.style.display = '');
+            });
+        }
+
+        function exportarWord() {
+            // Ocultar todos los elementos no deseados antes de exportar
+            const elementosOcultar = document.querySelectorAll('.no-print, .btn, .control-buttons, #modalConcejales');
+            const estilosOriginales = [];
+            
+            // Guardar estilos originales y ocultar elementos
+            elementosOcultar.forEach((elemento, index) => {
+                estilosOriginales[index] = elemento.style.display;
+                elemento.style.display = 'none';
+            });
+            
+            // Obtener el contenido limpio
+            let contenido = document.documentElement.outerHTML;
+            
+            // Estilos específicos para Word con mejor formato
+            const estilos = `
+                <meta charset="UTF-8">
+                <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                <style>
+                    body { 
+                        font-family: Arial, sans-serif; 
+                        font-size: 12pt; 
+                        line-height: 1.4; 
+                        margin: 2cm 2cm 2cm 2cm;
+                        color: #000;
+                    }
+                    .header { 
+                        text-align: center; 
+                        margin-bottom: 30px; 
+                        border-bottom: 3px solid #2E7D32; 
+                        padding-bottom: 20px; 
+                        page-break-inside: avoid;
+                    }
+                    .logo-container {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        margin-bottom: 15px;
+                    }
+                    .logo {
+                        width: 120px;
+                        height: auto;
+                        margin-right: 20px;
+                    }
+                    .header-text h1 {
+                        color: #2E7D32;
+                        font-size: 18pt;
+                        font-weight: bold;
+                        margin: 0;
+                        text-transform: uppercase;
+                    }
+                    .header-text h2 {
+                        color: #1976D2;
+                        font-size: 16pt;
+                        font-weight: bold;
+                        margin: 5px 0;
+                    }
+                    .document-title {
+                        text-align: center;
+                        font-size: 14pt;
+                        font-weight: bold;
+                        color: #2E7D32;
+                        margin: 20px 0;
+                        text-transform: uppercase;
+                        page-break-inside: avoid;
+                    }
+                    .section-title { 
+                        font-weight: bold; 
+                        color: #1976D2; 
+                        font-size: 13pt; 
+                        margin: 20px 0 10px 0; 
+                        text-transform: uppercase;
+                        page-break-inside: avoid;
+                        border-bottom: 1px solid #ccc;
+                        padding-bottom: 5px;
+                    }
+                    .data-table, .attendance-table { 
+                        width: 100%; 
+                        border-collapse: collapse; 
+                        margin: 10px 0; 
+                        page-break-inside: avoid;
+                    }
+                    .data-table td, .attendance-table td, .attendance-table th { 
+                        padding: 8px; 
+                        border: 1px solid #000; 
+                        vertical-align: top;
+                    }
+                    .data-table .label { 
+                        background-color: #f5f5f5; 
+                        font-weight: bold; 
+                        width: 30%;
+                    }
+                    .attendance-table th { 
+                        background-color: #2E7D32; 
+                        color: white; 
+                        font-weight: bold; 
+                        text-align: center;
+                    }
+                    .punto-orden, .desarrollo-item, .votacion-item, .compromiso-item { 
+                        margin: 15px 0; 
+                        padding: 10px; 
+                        border-left: 4px solid #2E7D32; 
+                        background-color: #f9f9f9;
+                        page-break-inside: avoid;
+                    }
+                    .votacion-container {
+                        display: flex;
+                        justify-content: space-around;
+                        margin: 10px 0;
+                        background-color: #f0f0f0;
+                        padding: 10px;
+                        border-radius: 5px;
+                    }
+                    .signature-section { 
+                        margin-top: 50px; 
+                        display: flex; 
+                        justify-content: space-between;
+                        page-break-inside: avoid;
+                    }
+                    .signature-box { 
+                        width: 45%; 
+                        text-align: center; 
+                        border-top: 1px solid #000; 
+                        padding-top: 5px; 
+                        margin-top: 50px; 
+                    }
+                    .footer {
+                        margin-top: 40px;
+                        text-align: center;
+                        font-size: 10pt;
+                        color: #666;
+                        border-top: 1px solid #ccc;
+                        padding-top: 15px;
+                        page-break-inside: avoid;
+                    }
+                    .textarea-field {
+                        border: 1px solid #ccc;
+                        background: white;
+                        font-family: Arial, sans-serif;
+                        font-size: 12pt;
+                        padding: 8px;
+                        width: 100%;
+                        min-height: 60px;
+                    }
+                    .form-field {
+                        border: none;
+                        border-bottom: 1px solid #000;
+                        background: transparent;
+                        font-family: Arial, sans-serif;
+                        font-size: 12pt;
+                        padding: 2px 5px;
+                    }
+                    /* Ocultar elementos de control */
+                    .no-print, .btn, .control-buttons, .modal, 
+                    button, input[type="button"], input[type="submit"] { 
+                        display: none !important; 
+                    }
+                    /* Mostrar solo el contenido de los inputs */
+                    input[type="text"], input[type="date"], input[type="time"], 
+                    input[type="number"], select, textarea {
+                        border: none !important;
+                        background: transparent !important;
+                        font-family: Arial, sans-serif;
+                        font-size: 12pt;
+                        padding: 0;
+                        margin: 0;
+                    }
+                    /* Estilos para checkboxes marcados */
+                    input[type="checkbox"]:checked::after {
+                        content: "✓";
+                        font-weight: bold;
+                        color: #2E7D32;
+                    }
+                </style>
+            `;
+            
+            // Reemplazar el head con la codificación correcta
+            contenido = contenido.replace(/<head[^>]*>/, '<head>' + estilos);
+            
+            // Crear el Blob con codificación UTF-8 explícita
+            const blob = new Blob(['\ufeff' + contenido], { 
+                type: 'application/msword;charset=utf-8'
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Acta_${document.getElementById('numeroActa').textContent}_${new Date().toISOString().split('T')[0]}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            // Restaurar elementos ocultos
+            elementosOcultar.forEach((elemento, index) => {
+                elemento.style.display = estilosOriginales[index];
+            });
+            
+            alert('Documento exportado a Word exitosamente');
+        }
+
+        // Funciones de guardado y carga
+        function guardarDatos() {
+            const datos = {
+                numeroActa: numeroActaActual,
+                fecha: document.getElementById('fecha').value,
+                horaInicio: document.getElementById('horaInicio').value,
+                horaFin: document.getElementById('horaFin').value,
+                lugar: document.getElementById('lugar').value,
+                tipoSesion: document.getElementById('tipoSesionSelect').value,
+                presidente: document.getElementById('presidente').value,
+                secretario: document.getElementById('secretario').value,
+                concejales: concejales,
+                // Aquí se pueden agregar más campos según sea necesario
+                timestamp: new Date().toISOString()
+            };
+            
+            const datosString = JSON.stringify(datos, null, 2);
+            const blob = new Blob([datosString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Datos_Acta_${document.getElementById('numeroActa').textContent}_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert('Datos guardados correctamente');
+        }
+
+        function cargarDatos() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const datos = JSON.parse(e.target.result);
+                            aplicarDatos(datos);
+                            alert('Datos cargados correctamente');
+                        } catch (error) {
+                            alert('Error al cargar los datos: ' + error.message);
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        function aplicarDatos(datos) {
+            if (datos.numeroActa) numeroActaActual = datos.numeroActa;
+            if (datos.fecha) document.getElementById('fecha').value = datos.fecha;
+            if (datos.horaInicio) document.getElementById('horaInicio').value = datos.horaInicio;
+            if (datos.horaFin) document.getElementById('horaFin').value = datos.horaFin;
+            if (datos.lugar) document.getElementById('lugar').value = datos.lugar;
+            if (datos.tipoSesion) document.getElementById('tipoSesionSelect').value = datos.tipoSesion;
+            if (datos.presidente) document.getElementById('presidente').value = datos.presidente;
+            if (datos.secretario) document.getElementById('secretario').value = datos.secretario;
+            if (datos.concejales) concejales = datos.concejales;
+            
+            // Aplicar cambios
+            actualizarNumeroActa();
+            actualizarFecha();
+            actualizarTipoSesion();
+            cargarConcejales();
+            sincronizarNombres();
+        }
+
+        function cargarDatosGuardados() {
+            // Intentar cargar datos del navegador si existen
+            const datosGuardados = sessionStorage.getItem('actaConcejo');
+            if (datosGuardados) {
+                try {
+                    const datos = JSON.parse(datosGuardados);
+                    aplicarDatos(datos);
+                } catch (error) {
+                    console.log('No se pudieron cargar los datos guardados');
+                }
+            }
+        }
+
+        // Auto-guardar en el navegador cada 30 segundos
+        function autoGuardar() {
+            const datos = {
+                numeroActa: numeroActaActual,
+                fecha: document.getElementById('fecha').value,
+                horaInicio: document.getElementById('horaInicio').value,
+                horaFin: document.getElementById('horaFin').value,
+                lugar: document.getElementById('lugar').value,
+                tipoSesion: document.getElementById('tipoSesionSelect').value,
+                presidente: document.getElementById('presidente').value,
+                secretario: document.getElementById('secretario').value,
+                concejales: concejales
+            };
+            sessionStorage.setItem('actaConcejo', JSON.stringify(datos));
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalConcejales');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Inicializar al cargar la página
+        window.addEventListener('load', function() {
+            inicializarActa();
+            setInterval(autoGuardar, 30000); // Auto-guardar cada 30 segundos
+        });
+
+        // Prevenir pérdida de datos al cerrar
+        window.addEventListener('beforeunload', function(e) {
+            autoGuardar();
+        });
+    </script>
+</body>
+</html>
